@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost & Found Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2>🎓 Campus Lost & Found</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="register.html" class="nav-btn">Register</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Lost Something on Campus?</h1>
+        <p>Find your belongings or help someone find theirs.</p>
+
+        <div class="hero-buttons">
+            <a href="login.html" class="btn lost-btn">Report Lost Item</a>
+            <a href="login.html" class="btn found-btn">Report Found Item</a>
+        </div>
+    </section>
+
+    <section class="search-section">
+        <h2>Find Your Lost Belongings</h2>
+
+        <div class="search-box">
+            <input type="text" id="searchInput"
+                   placeholder="Search items by name or description...">
+
+            <select id="categoryFilter">
+    <option value="">All Categories</option>
+    <option value="Electronics">Electronics</option>
+    <option value="Books">Books</option>
+    <option value="Clothing">Clothing</option>
+    <option value="Accessories">Accessories</option>
+    <option value="Documents">Documents</option>
+    <option value="Other">Other</option>
+</select>
+
+            <select id="typeFilter">
+                <option value="">Lost & Found</option>
+                <option value="lost">Lost</option>
+                <option value="found">Found</option>
+            </select> 
+            <select id="sortFilter">
+    <option value="newest">Newest First</option>
+    <option value="oldest">Oldest First</option>
+</select>
+
+            <button onclick="searchItems()">Search</button>
+        </div>
+    </section>
+
+    <section class="items-section">
+        <h2>Recently Reported Items</h2>
+
+        <div id="itemsContainer" class="items-grid">
+            <p>Loading items...</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Campus Lost & Found Portal | Sai University</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

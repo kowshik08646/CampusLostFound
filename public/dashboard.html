@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Campus Lost and Found</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2>Campus Lost & Found</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#" id="logoutBtn">Logout</a>
+        </nav>
+    </header>
+
+    <main class="items-section">
+        <h1 id="welcomeMessage">Welcome!</h1>
+        <p>Manage your lost and found activities here.</p>
+
+        <div class="hero-buttons" style="margin: 25px 0;">
+            <a href="report.html?type=lost" class="btn lost-btn">
+                Report Lost Item
+            </a>
+            <a href="report.html?type=found" class="btn found-btn">
+                Report Found Item
+            </a>
+        </div>
+
+        <h2>My Dashboard</h2>
+
+        <div class="items-grid">
+            <div class="item-card" style="padding: 25px;">
+                <h3>Total Items</h3>
+                <h1 id="totalItems">0</h1>
+            </div>
+
+            <div class="item-card" style="padding: 25px;">
+                <h3>Claims Submitted</h3>
+                <h1 id="totalClaims">0</h1>
+            </div>
+
+            <div class="item-card" style="padding: 25px;">
+                <h3>Claims Received</h3>
+                <h1 id="receivedClaims">0</h1>
+            </div>
+        </div>
+
+        <h2 style="margin-top: 50px;">My Reported Items</h2>
+        <div id="myItems" class="items-grid">
+            Loading your items...
+        </div>
+<h2 style="margin-top: 50px;">Claims Received on My Items</h2>
+<div id="receivedClaimsList" class="items-grid">
+    Loading received claims...
+</div>
+        <h2 style="margin-top: 50px;">My Claims</h2>
+        <div id="myClaims" class="items-grid">
+            Loading your claims...
+        </div>
+    </main>
+
+    <footer>
+        <p>Campus Lost and Found Portal</p>
+    </footer>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

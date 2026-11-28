@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Item - Campus Lost and Found</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2>Campus Lost & Found</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+        </nav>
+    </header>
+
+    <div class="auth-container">
+        <h1>Report an Item</h1>
+        <h2 id="formTitle">Lost / Found Item</h2>
+
+        <form id="reportForm">
+            <input type="text" id="name" placeholder="Item Name" required>
+
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Books">Books</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Documents">Documents</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <input type="text" id="location" placeholder="Location on Campus" required>
+
+            <input type="date" id="date" required>
+
+            <textarea id="description" placeholder="Describe the item" rows="4" required></textarea>
+
+            <input type="url" id="image" placeholder="Image URL (optional)">
+
+            <button type="submit">Submit Report</button>
+        </form>
+
+        <p id="message"></p>
+    </div>
+
+    <script src="js/report.js"></script>
+</body>
+</html>
