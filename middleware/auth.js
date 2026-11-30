@@ -1,5 +1,5 @@
 
-const API_URL = "/api/auth";
+const API_URL = `${window.location.origin}/api/auth`;
 
 // REGISTER
 const registerForm = document.getElementById("registerForm");
@@ -8,11 +8,14 @@ if (registerForm) {
     registerForm.addEventListener("submit", async (e) => {
         e.preventDefault();
 
-        const name = document.getElementById("name").value;
-        const email = document.getElementById("email").value;
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
         const password = document.getElementById("password").value;
 
         const message = document.getElementById("message");
+
+        message.textContent = "Registering...";
+        message.style.color = "blue";
 
         try {
             const response = await fetch(`${API_URL}/register`, {
@@ -20,7 +23,11 @@ if (registerForm) {
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({ name, email, password })
+                body: JSON.stringify({
+                    name,
+                    email,
+                    password
+                })
             });
 
             const data = await response.json();
@@ -29,13 +36,19 @@ if (registerForm) {
                 throw new Error(data.message || "Registration failed");
             }
 
-            message.textContent = "Registration successful! Please login.";
+            message.textContent =
+                "Registration successful! Please login.";
+
             message.style.color = "green";
 
             registerForm.reset();
 
         } catch (error) {
-            message.textContent = error.message;
+            console.error("Registration Error:", error);
+
+            message.textContent =
+                error.message || "Unable to connect to server.";
+
             message.style.color = "red";
         }
     });
@@ -48,10 +61,13 @@ if (loginForm) {
     loginForm.addEventListener("submit", async (e) => {
         e.preventDefault();
 
-        const email = document.getElementById("email").value;
+        const email = document.getElementById("email").value.trim();
         const password = document.getElementById("password").value;
 
         const message = document.getElementById("message");
+
+        message.textContent = "Logging in...";
+        message.style.color = "blue";
 
         try {
             const response = await fetch(`${API_URL}/login`, {
@@ -59,7 +75,10 @@ if (loginForm) {
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({ email, password })
+                body: JSON.stringify({
+                    email,
+                    password
+                })
             });
 
             const data = await response.json();
@@ -69,7 +88,11 @@ if (loginForm) {
             }
 
             localStorage.setItem("token", data.token);
-            localStorage.setItem("user", JSON.stringify(data.user));
+
+            localStorage.setItem(
+                "user",
+                JSON.stringify(data.user)
+            );
 
             message.textContent = "Login successful!";
             message.style.color = "green";
@@ -79,7 +102,11 @@ if (loginForm) {
             }, 1000);
 
         } catch (error) {
-            message.textContent = error.message;
+            console.error("Login Error:", error);
+
+            message.textContent =
+                error.message || "Unable to connect to server.";
+
             message.style.color = "red";
         }
     });
