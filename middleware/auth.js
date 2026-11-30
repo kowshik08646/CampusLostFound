@@ -1,5 +1,46 @@
 
 const API_URL = `${window.location.origin}/api/auth`;
+async function sendRequest(endpoint, body) {
+    let response;
+
+    try {
+        response = await fetch(`${API_URL}/${endpoint}`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(body)
+        });
+    } catch (error) {
+        throw new Error(
+            "Unable to connect to server. Check your internet connection."
+        );
+    }
+
+    let data;
+
+    try {
+        data = await response.json();
+    } catch (error) {
+        throw new Error("Invalid server response. Please try again.");
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            data.message || `Request failed (${response.status})`
+        );
+    }
+
+    return data;
+}
+
+// COMMON MESSAGE FUNCTION
+function showMessage(element, text, color) {
+    if (!element) return;
+
+    element.textContent = text;
+    element.style.color = color;
+}
 
 // REGISTER
 const registerForm = document.getElementById("registerForm");
@@ -13,43 +54,49 @@ if (registerForm) {
         const password = document.getElementById("password").value;
 
         const message = document.getElementById("message");
+        const button = registerForm.querySelector(
+            'button[type="submit"], input[type="submit"]'
+        );
 
-        message.textContent = "Registering...";
-        message.style.color = "blue";
+        if (!name || !email || !password) {
+            showMessage(message, "Please fill in all fields.", "red");
+            return;
+        }
+
+        if (password.length < 6) {
+            showMessage(
+                message,
+                "Password must contain at least 6 characters.",
+                "red"
+            );
+            return;
+        }
+
+        if (button) button.disabled = true;
+
+        showMessage(message, "Registering...", "blue");
 
         try {
-            const response = await fetch(`${API_URL}/register`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    name,
-                    email,
-                    password
-                })
+            const data = await sendRequest("register", {
+                name,
+                email,
+                password
             });
 
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Registration failed");
-            }
-
-            message.textContent =
-                "Registration successful! Please login.";
-
-            message.style.color = "green";
+            showMessage(
+                message,
+                data.message || "Registration successful! Please login.",
+                "green"
+            );
 
             registerForm.reset();
 
         } catch (error) {
             console.error("Registration Error:", error);
+            showMessage(message, error.message, "red");
 
-            message.textContent =
-                error.message || "Unable to connect to server.";
-
-            message.style.color = "red";
+        } finally {
+            if (button) button.disabled = false;
         }
     });
 }
@@ -65,49 +112,52 @@ if (loginForm) {
         const password = document.getElementById("password").value;
 
         const message = document.getElementById("message");
+        const button = loginForm.querySelector(
+            'button[type="submit"], input[type="submit"]'
+        );
 
-        message.textContent = "Logging in...";
-        message.style.color = "blue";
+        if (!email || !password) {
+            showMessage(
+                message,
+                "Please enter your email and password.",
+                "red"
+            );
+            return;
+        }
+
+        if (button) button.disabled = true;
+
+        showMessage(message, "Logging in...", "blue");
 
         try {
-            const response = await fetch(`${API_URL}/login`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    email,
-                    password
-                })
+            const data = await sendRequest("login", {
+                email,
+                password
             });
 
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Login failed");
+            if (!data.token || !data.user) {
+                throw new Error("Invalid login response from server.");
             }
 
             localStorage.setItem("token", data.token);
+            localStorage.setItem("user", JSON.stringify(data.user));
 
-            localStorage.setItem(
-                "user",
-                JSON.stringify(data.user)
+            showMessage(
+                message,
+                "Login successful! Redirecting...",
+                "green"
             );
 
-            message.textContent = "Login successful!";
-            message.style.color = "green";
-
-            setTimeout(() => {
+            window.setTimeout(() => {
                 window.location.href = "dashboard.html";
             }, 1000);
 
         } catch (error) {
             console.error("Login Error:", error);
+            showMessage(message, error.message, "red");
 
-            message.textContent =
-                error.message || "Unable to connect to server.";
-
-            message.style.color = "red";
+        } finally {
+            if (button) button.disabled = false;
         }
     });
 }
